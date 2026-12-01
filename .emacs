@@ -25,7 +25,7 @@
    '("5e2b82d4d3c794cdc1d46fe2a6ca54efed4df7caaefa3e80d6f566a9a24bc881"
      default))
  '(fringe-mode 0 nil (fringe))
- '(org-agenda-files nil)
+ '(org-agenda-files '("/Users/rafaelf/Agenda/agenda.org"))
  '(package-selected-packages
    '(consult corfu ef-themes exec-path-from-shell magit marginalia
              orderless org-modern vertico))
@@ -67,4 +67,10 @@
 
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 
+(global-visual-line-mode 1)
+
+;; --- Org Mode ---
 (global-org-modern-mode)
+(customize-set-variable 'org-export-backends '(ascii html icalendar latex md odt))
+(setq org-agenda-window-setup 'current-window)
+(setq org-agenda-tags-column 0)
