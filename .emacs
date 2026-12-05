@@ -43,8 +43,6 @@
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 4)
 
-(setq eshell-scroll-show-maximum-output nil)
-
 (add-to-list 'default-frame-alist '(fullscreen . fullboth))
 
 (setq make-pointer-invisible t)
