@@ -6,8 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(consult corfu ef-themes exec-path-from-shell magit
-                marginalia orderless vertico))
+      '(ef-themes magit))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -22,13 +21,11 @@
  ;; If there is more than one, they won't work right.
  '(custom-enabled-themes '(ef-night))
  '(custom-safe-themes
-   '("5e2b82d4d3c794cdc1d46fe2a6ca54efed4df7caaefa3e80d6f566a9a24bc881"
+   '("d9f7c3faecd19bfbd85840b4331869c5a66af42161e221a51e06d9d7262ef80b"
+     "5e2b82d4d3c794cdc1d46fe2a6ca54efed4df7caaefa3e80d6f566a9a24bc881"
      default))
  '(fringe-mode 0 nil (fringe))
- '(org-agenda-files '("/Users/rafaelf/Agenda/agenda.org"))
- '(package-selected-packages
-   '(consult corfu ef-themes exec-path-from-shell magit marginalia
-             orderless org-modern vertico))
+ '(package-selected-packages '(ef-themes magit))
  '(scroll-bar-mode nil)
  '(tab-bar-mode t)
  '(tool-bar-mode nil)
@@ -55,22 +52,7 @@
 (setq ns-right-alternate-modifier 'nil)
 (setq ns-alternate-modifier 'meta)
 
-;; --- Completion ---
-(setq completion-styles '(orderless basic)
-      completion-category-overrides '((file (styles basic partial-completion))))
-
-(exec-path-from-shell-initialize)
-
-(vertico-mode 1)
-(marginalia-mode 1)
-(global-corfu-mode 1)
-
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 
 (global-visual-line-mode 1)
 
-;; --- Org Mode ---
-(global-org-modern-mode)
-(customize-set-variable 'org-export-backends '(ascii html icalendar latex md odt))
-(setq org-agenda-window-setup 'current-window)
-(setq org-agenda-tags-column 0)
