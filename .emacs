@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(ef-themes magit))
+      '(ef-themes magit orderless))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
