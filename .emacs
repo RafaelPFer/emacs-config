@@ -55,3 +55,14 @@
 (global-visual-line-mode 1)
 
 (customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
+
+;; --- Completion: Orderless + fuzzy ---
+(setq completion-styles '(orderless basic)
+      completion-category-overrides '((file (styles basic partial-completion)))
+      completion-ignore-case t
+      read-file-name-completion-ignore-case t
+      read-buffer-completion-ignore-case t)
+
+(with-eval-after-load 'orderless
+  (setq orderless-matching-styles
+        '(orderless-literal orderless-regexp orderless-flex)))
