@@ -54,3 +54,4 @@
 
 (global-visual-line-mode 1)
 
+(customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
