@@ -53,7 +53,7 @@
 (setq ns-right-alternate-modifier 'nil)
 (setq ns-alternate-modifier 'meta)
 
-(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+(global-display-line-numbers-mode 1)
 
 (setq display-line-numbers-type 'visual)
 (setq display-line-numbers-current-absolute t)
