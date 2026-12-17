@@ -38,7 +38,10 @@
  '(default ((t (:family "Menlo" :foundry "nil" :slant normal :weight regular :height 120 :width normal)))))
 
 ;; --- General settings ---
-(setq make-backup-files nil)
+(setq make-backup-files nil          ; no file~
+      auto-save-default nil          ; no #file#
+      auto-save-list-file-prefix nil ; no ~/.emacs.d/auto-save-list/
+      create-lockfiles nil)          ; no .#file
 
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 4)
@@ -52,7 +55,8 @@
 
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 
-(global-visual-line-mode 1)
+(setq display-line-numbers-type 'visual)
+(setq display-line-numbers-current-absolute t)
 
 (customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
 
