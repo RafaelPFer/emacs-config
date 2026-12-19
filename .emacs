@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit orderless))
+      '(magit ef-themes orderless))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -19,9 +19,10 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(custom-enabled-themes '(modus-vivendi))
+ '(custom-enabled-themes '(ef-night))
  '(custom-safe-themes
-   '("6a01667129c89ae75a3abaa47c16784693675c0b2fbff1b0493721345df74a92"
+   '("b44766971c458d0a1f68113b6cdce6e415120c2df14d390dbc33787e0ca616ae"
+     "6a01667129c89ae75a3abaa47c16784693675c0b2fbff1b0493721345df74a92"
      "6843739510a2707c5b2822427bf11d46e952f09d8df8589ff577f5e3c4efd31a"
      "379ee3fee2d1f99c4f540befd9a09118e889125c97249b339a60d318d1be3ab0"
      "3bd6cfb9e99a7d1dca0df230bab6898d26b4ac21f13d1e1733c4d5ba241956a7"
@@ -52,8 +53,6 @@
 
 (when (string= system-type "darwin")       
   (setq dired-use-ls-dired nil))
-
-(global-font-lock-mode 0)
 
 (menu-bar-mode -1)
 
