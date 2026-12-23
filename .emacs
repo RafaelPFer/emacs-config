@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes))
+      '(magit ef-themes clipetty))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -71,3 +71,7 @@
 (customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
 
 (setq completion-styles nil)
+
+(use-package clipetty
+  :ensure t
+  :hook (after-init . global-clipetty-mode))
