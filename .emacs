@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes orderless vertico corfu consult marginalia))
+      '(magit ef-themes orderless))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -85,9 +85,6 @@
   (setq orderless-matching-styles
         '(orderless-literal orderless-regexp orderless-flex)))
 
-(vertico-mode 1)
-(marginalia-mode 1)
-(global-corfu-mode 1)
 
 (setq split-width-threshold 0
       split-height-threshold nil)
