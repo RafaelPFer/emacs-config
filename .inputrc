@@ -1,6 +1,0 @@
-set disable-completion on
-set search-ignore-case on
-$if Bash
-  "\C-w": kill-region
-  "\ew": copy-region-as-kill
-$endif

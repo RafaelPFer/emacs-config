@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes))
+      '(magit ef-themes orderless vertico corfu consult marginalia))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -70,5 +70,24 @@
 
 (customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
 
-(setq completion-styles nil)
+(setq split-height-threshold nil)
+(setq split-width-threshold most-positive-fixnum)
+(setq compilation-scroll-output 'first-error)
 
+;; --- Completion: Orderless + fuzzy ---
+(setq completion-styles '(orderless basic)
+      completion-category-overrides '((file (styles basic partial-completion)))
+      completion-ignore-case t
+      read-file-name-completion-ignore-case t
+      read-buffer-completion-ignore-case t)
+
+(with-eval-after-load 'orderless
+  (setq orderless-matching-styles
+        '(orderless-literal orderless-regexp orderless-flex)))
+
+(vertico-mode 1)
+(marginalia-mode 1)
+(global-corfu-mode 1)
+
+(setq split-width-threshold 0
+      split-height-threshold nil)
