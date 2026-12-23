@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes clipetty))
+      '(magit ef-themes))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -72,6 +72,3 @@
 
 (setq completion-styles nil)
 
-(use-package clipetty
-  :ensure t
-  :hook (after-init . global-clipetty-mode))
