@@ -70,10 +70,6 @@
 
 (customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
 
-(setq split-height-threshold nil)
-(setq split-width-threshold most-positive-fixnum)
-(setq compilation-scroll-output 'first-error)
-
 ;; --- Completion: Orderless + fuzzy ---
 (setq completion-styles '(orderless basic)
       completion-category-overrides '((file (styles basic partial-completion)))
@@ -86,5 +82,8 @@
         '(orderless-literal orderless-regexp orderless-flex)))
 
 
-(setq split-width-threshold 0
-      split-height-threshold nil)
+(with-eval-after-load 'comint
+  (add-hook 'comint-output-filter-functions #'comint-watch-for-password-prompt)
+  (setq comint-password-prompt-regexp
+        (concat comint-password-prompt-regexp
+                "\\|^\\[sudo: authenticate\\] Password:\\s-*\\'")))
