@@ -71,7 +71,7 @@
 (setq display-line-numbers-type 'visual)
 (setq display-line-numbers-current-absolute t)
 
-(customize-set-variable 'tab-bar-select-tab-modifiers '(super))
+(customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
 
 ;; --- Completion: Orderless + fuzzy ---
 (setq completion-styles '(orderless basic)
