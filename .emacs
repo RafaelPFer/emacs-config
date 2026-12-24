@@ -86,7 +86,11 @@
 
 
 (with-eval-after-load 'comint
+  (setq comint-process-echoes t)
   (add-hook 'comint-output-filter-functions #'comint-watch-for-password-prompt)
   (setq comint-password-prompt-regexp
         (concat comint-password-prompt-regexp
                 "\\|^\\[sudo: authenticate\\] Password:\\s-*\\'")))
+
+(setq inhibit-startup-screen t)
+
