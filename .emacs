@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes orderless))
+      '(magit ef-themes orderless vterm exec-path-from-shell))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -71,7 +71,7 @@
 (setq display-line-numbers-type 'visual)
 (setq display-line-numbers-current-absolute t)
 
-(customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
+(customize-set-variable 'tab-bar-select-tab-modifiers '(super))
 
 ;; --- Completion: Orderless + fuzzy ---
 (setq completion-styles '(orderless basic)
@@ -86,3 +86,7 @@
 
 (setq inhibit-startup-screen t)
 
+(use-package exec-path-from-shell
+  :config
+  (exec-path-from-shell-initialize))
+(use-package vterm)
