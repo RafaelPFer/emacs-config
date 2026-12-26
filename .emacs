@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes orderless vterm exec-path-from-shell))
+      '(magit ef-themes orderless))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -73,6 +73,13 @@
 
 (customize-set-variable 'tab-bar-select-tab-modifiers '(super))
 
+(dotimes (i 9)
+  (let ((n (1+ i)))
+    (keymap-global-set (format "C-c t %d" n)
+                       (lambda ()
+                         (interactive)
+                         (tab-bar-select-tab n)))))
+
 ;; --- Completion: Orderless + fuzzy ---
 (setq completion-styles '(orderless basic)
       completion-category-overrides '((file (styles basic partial-completion)))
@@ -86,7 +93,3 @@
 
 (setq inhibit-startup-screen t)
 
-(use-package exec-path-from-shell
-  :config
-  (exec-path-from-shell-initialize))
-(use-package vterm)
