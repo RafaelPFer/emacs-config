@@ -72,6 +72,7 @@
 (setq display-line-numbers-current-absolute t)
 
 (customize-set-variable 'tab-bar-select-tab-modifiers '(super))
+(setq tab-bar-tab-hints t)
 
 (dotimes (i 9)
   (let ((n (1+ i)))
