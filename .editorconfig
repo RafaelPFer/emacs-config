@@ -1,0 +1,35 @@
+root = true
+
+# Default for C, C++, and most other files
+[*]
+charset = utf-8
+indent_style = tab
+indent_size = 4
+tab_width = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# Makefiles strictly require literal tabs
+[Makefile, *.mk]
+indent_style = tab
+
+# Python (PEP 8 expects 4 spaces)
+[*.py]
+indent_style = space
+indent_size = 4
+
+# YAML strictly forbids tabs
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# Formats where 2 spaces are the strong ecosystem standard
+[*.{json,js,ts,jsx,tsx,html,css,scss,el,lisp,hs}]
+indent_style = space
+indent_size = 2
+
+# Markdown: don't strip trailing spaces (two trailing spaces = line break)
+[*.md]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false

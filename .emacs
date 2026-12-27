@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes orderless))
+      '(magit ef-themes orderless dtrt-indent))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -51,11 +51,13 @@
       auto-save-list-file-prefix nil ; no ~/.emacs.d/auto-save-list/
       create-lockfiles nil)          ; no .#file
 
-(setq-default indent-tabs-mode nil)
-(setq-default tab-width 4)
-(add-hook 'before-save-hook
-          'delete-trailing-whitespace)
-(setq require-final-newline t)
+(dtrt-indent-global-mode 1)
+(editorconfig-mode 1)
+
+(add-hook 'editorconfig-after-apply-functions
+          (lambda (_props)
+            (when dtrt-indent-mode
+              (dtrt-indent-adapt))))
 
 (when (string= system-type "darwin")
   (setq dired-use-ls-dired nil))
@@ -74,8 +76,15 @@
 (setq display-line-numbers-type 'visual)
 (setq display-line-numbers-current-absolute t)
 
-(customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
+(customize-set-variable 'tab-bar-select-tab-modifiers '(super))
 (setq tab-bar-tab-hints t)
+
+(dotimes (i 9)
+  (let ((n (1+ i)))
+    (global-set-key (kbd (format "C-c %d" n))
+                    (lambda ()
+                      (interactive)
+                      (tab-bar-select-tab n)))))
 
 ;; --- Completion: Orderless + fuzzy ---
 (setq completion-styles '(orderless basic)
