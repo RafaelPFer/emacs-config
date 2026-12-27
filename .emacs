@@ -53,8 +53,11 @@
 
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 4)
+(add-hook 'before-save-hook
+          'delete-trailing-whitespace)
+(setq require-final-newline t)
 
-(when (string= system-type "darwin")       
+(when (string= system-type "darwin")
   (setq dired-use-ls-dired nil))
 
 (menu-bar-mode -1)
@@ -86,4 +89,3 @@
         '(orderless-literal orderless-regexp orderless-flex)))
 
 (setq inhibit-startup-screen t)
-
