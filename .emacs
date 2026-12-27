@@ -71,15 +71,8 @@
 (setq display-line-numbers-type 'visual)
 (setq display-line-numbers-current-absolute t)
 
-(customize-set-variable 'tab-bar-select-tab-modifiers '(super))
+(customize-set-variable 'tab-bar-select-tab-modifiers '(meta))
 (setq tab-bar-tab-hints t)
-
-(dotimes (i 9)
-  (let ((n (1+ i)))
-    (keymap-global-set (format "C-c t %d" n)
-                       (lambda ()
-                         (interactive)
-                         (tab-bar-select-tab n)))))
 
 ;; --- Completion: Orderless + fuzzy ---
 (setq completion-styles '(orderless basic)
