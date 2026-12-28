@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes orderless))
+      '(magit ef-themes orderless dtrt-indent))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -61,7 +61,7 @@
       '((java-mode . "java")
 	(awk-mode . "awk")
 	(other . "stroustrup")))
-
+(dtrt-indent-global-mode 1)
 
 ;; --- Dired MacOS fix ---
 (when (string= system-type "darwin")
