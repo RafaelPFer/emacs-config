@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes orderless dtrt-indent))
+      '(magit ef-themes orderless))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -45,40 +45,48 @@
  ;; If there is more than one, they won't work right.
  '(default ((t (:background nil)))))
 
-;; --- General settings ---
+;; --- File settings ---
 (setq make-backup-files nil          ; no file~
       auto-save-default nil          ; no #file#
       auto-save-list-file-prefix nil ; no ~/.emacs.d/auto-save-list/
       create-lockfiles nil)          ; no .#file
 
-(dtrt-indent-global-mode 1)
-(editorconfig-mode 1)
+;; --- Code formating ---
+(setq-default indent-tabs-mode nil)
+(setq-default tab-width 4)
+(add-hook 'before-save-hook
+          'delete-trailing-whitespace)
+(setq require-final-newline t)
+(setq c-default-style
+      '((java-mode . "java")
+	(awk-mode . "awk")
+	(other . "stroustrup")))
 
-(add-hook 'editorconfig-after-apply-functions
-          (lambda (_props)
-            (when dtrt-indent-mode
-              (dtrt-indent-adapt))))
 
+;; --- Dired MacOS fix ---
 (when (string= system-type "darwin")
   (setq dired-use-ls-dired nil))
 
+;; --- Menu bar disabling ---
 (menu-bar-mode -1)
 
+;; --- Starting GUI version in fullscreen in MacOS ---
 (add-to-list 'default-frame-alist '(fullscreen . fullboth))
 
 (setq make-pointer-invisible t)
 
+;; --- Disabling right option key in GUI version ---
 (setq ns-right-alternate-modifier 'nil)
 (setq ns-alternate-modifier 'meta)
 
+;; --- Line numbers ---
 (global-display-line-numbers-mode 1)
-
 (setq display-line-numbers-type 'visual)
 (setq display-line-numbers-current-absolute t)
 
+;; --- Tab navigation ---
 (customize-set-variable 'tab-bar-select-tab-modifiers '(super))
 (setq tab-bar-tab-hints t)
-
 (dotimes (i 9)
   (let ((n (1+ i)))
     (global-set-key (kbd (format "C-c %d" n))
@@ -97,4 +105,5 @@
   (setq orderless-matching-styles
         '(orderless-literal orderless-regexp orderless-flex)))
 
+;; --- Disabling startup screen ---
 (setq inhibit-startup-screen t)
