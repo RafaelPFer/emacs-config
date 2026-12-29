@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes orderless dtrt-indent))
+      '(magit ef-themes orderless dtrt-indent exec-path-from-shell vterm))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -86,13 +86,6 @@
 
 ;; --- Tab navigation ---
 (customize-set-variable 'tab-bar-select-tab-modifiers '(super))
-(setq tab-bar-tab-hints t)
-(dotimes (i 9)
-  (let ((n (1+ i)))
-    (global-set-key (kbd (format "C-c %d" n))
-                    (lambda ()
-                      (interactive)
-                      (tab-bar-select-tab n)))))
 
 ;; --- Completion: Orderless + fuzzy ---
 (setq completion-styles '(orderless basic)
@@ -107,3 +100,9 @@
 
 ;; --- Disabling startup screen ---
 (setq inhibit-startup-screen t)
+
+;; --- Terminal emulation ---
+(use-package exec-path-from-shell
+  :config
+  (exec-path-from-shell-initialize))
+(use-package vterm)
