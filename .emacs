@@ -6,7 +6,7 @@
 (package-initialize)
 
 (setq package-selected-packages
-      '(magit ef-themes orderless dtrt-indent exec-path-from-shell vterm))
+      '(magit ef-themes orderless exec-path-from-shell vterm))
 
 ;; Install anything missing; only touches the network when needed.
 (unless (seq-every-p #'package-installed-p package-selected-packages)
@@ -54,14 +54,10 @@
 ;; --- Code formating ---
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 4)
-(add-hook 'before-save-hook
-          'delete-trailing-whitespace)
-(setq require-final-newline t)
 (setq c-default-style
       '((java-mode . "java")
-	(awk-mode . "awk")
-	(other . "stroustrup")))
-(dtrt-indent-global-mode 1)
+	    (awk-mode . "awk")
+	    (other . "stroustrup")))
 
 ;; --- Dired MacOS fix ---
 (when (string= system-type "darwin")
