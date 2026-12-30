@@ -82,6 +82,13 @@
 
 ;; --- Tab navigation ---
 (customize-set-variable 'tab-bar-select-tab-modifiers '(super))
+(setq tab-bar-tab-hints t)
+(dotimes (i 9)
+  (let ((n (1+ i)))
+    (global-set-key (kbd (format "C-c %d" n))
+                    (lambda ()
+                      (interactive)
+                      (tab-bar-select-tab n)))))
 
 ;; --- Completion: Orderless + fuzzy ---
 (setq completion-styles '(orderless basic)
